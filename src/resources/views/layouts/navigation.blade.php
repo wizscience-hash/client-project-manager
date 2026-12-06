@@ -31,6 +31,11 @@
                     <x-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
                         ゴミ箱
                     </x-nav-link>
+                    @if (auth()->user()?->isAdmin())
+                         <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                            担当者管理
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -102,6 +107,11 @@
             <x-responsive-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
                 ゴミ箱
             </x-responsive-nav-link>
+            @if (auth()->user()?->isAdmin())
+                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    担当者管理
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
