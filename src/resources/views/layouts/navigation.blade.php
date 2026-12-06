@@ -15,8 +15,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    {{-- PC用 --}}
                     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                         顧客管理
+                    </x-nav-link>
+                    <x-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
+                        自社情報設定
                     </x-nav-link>
                 </div>
             </div>
@@ -73,8 +77,12 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            {{-- スマホ用 --}}
             <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                 顧客管理
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
+                自社情報設定
             </x-responsive-nav-link>
         </div>
 
