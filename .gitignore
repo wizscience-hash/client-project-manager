@@ -1,0 +1,14 @@
+# OS・エディタ関連
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 環境変数ファイル（念のため全階層で除外）
+.env
+.env.*
+!.env.example
+
+# SQLiteファイル（誤って作られた場合用）
+*.sqlite
+*.sqlite3
