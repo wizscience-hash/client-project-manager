@@ -5,6 +5,9 @@
                 見積書・請求書管理
             </h2>
             <div class="flex space-x-2">
+                <a href="{{ route('export.documents') }}" class="px-4 py-2 bg-gray-700 text-white text-xs font-semibold rounded-md hover:bg-gray-600">
+                    CSV出力
+                </a>
                 <a href="{{ route('documents.create', ['type' => 'estimate']) }}" class="px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-md hover:bg-indigo-700">
                     ＋ 見積書作成
                 </a>

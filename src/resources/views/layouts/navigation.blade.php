@@ -28,6 +28,9 @@
                     <x-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
                         自社情報設定
                     </x-nav-link>
+                    <x-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
+                        ゴミ箱
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -95,6 +98,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
                 自社情報設定
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
+                ゴミ箱
             </x-responsive-nav-link>
         </div>
 

@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\CompanyProfileController;
+use App\Http\Controllers\CsvExportController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TrashController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,6 +28,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/documents/{document}/duplicate-to-invoice', [DocumentController::class, 'duplicateToInvoice'])
         ->name('documents.duplicate-to-invoice');
     Route::resource('documents', DocumentController::class);
+
+    // ゴミ箱（論理削除データの閲覧・復元）
+    Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::patch('/trash/{type}/{id}/restore', [TrashController::class, 'restore'])->name('trash.restore');
+
+    // CSVエクスポート
+    Route::get('/export/customers', [CsvExportController::class, 'customers'])->name('export.customers');
+    Route::get('/export/projects', [CsvExportController::class, 'projects'])->name('export.projects');
+    Route::get('/export/documents', [CsvExportController::class, 'documents'])->name('export.documents');
 
     // 自社情報設定（1レコード編集・更新）
     Route::get('/company-profile', [CompanyProfileController::class, 'edit'])->name('company-profile.edit');

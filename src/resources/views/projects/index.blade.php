@@ -4,9 +4,14 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 案件管理
             </h2>
-            <a href="{{ route('projects.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 transition">
-                ＋ 新規案件登録
-            </a>
+            <div class="flex space-x-2">
+                <a href="{{ route('export.projects') }}" class="inline-flex items-center px-4 py-2 bg-gray-700 text-white rounded-md font-semibold text-xs hover:bg-gray-600 transition">
+                    CSV出力
+                </a>
+                <a href="{{ route('projects.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 transition">
+                    ＋ 新規案件登録
+                </a>
+            </div>
         </div>
     </x-slot>
 
