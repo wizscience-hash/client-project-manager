@@ -19,6 +19,9 @@
                     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                         顧客管理
                     </x-nav-link>
+                    <x-nav-link :href="route('projects.index')" :active="request()->routeIs('projects.*')">
+                        案件管理
+                    </x-nav-link>
                     <x-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
                         自社情報設定
                     </x-nav-link>
@@ -80,6 +83,9 @@
             {{-- スマホ用 --}}
             <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                 顧客管理
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('projects.index')" :active="request()->routeIs('projects.*')">
+                案件管理
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
                 自社情報設定
