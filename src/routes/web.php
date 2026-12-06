@@ -4,6 +4,7 @@ use App\Http\Controllers\CompanyProfileController;
 use App\Http\Controllers\CsvExportController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DocumentPdfController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TrashController;
@@ -25,6 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('projects', ProjectController::class);
 
     // 見積書・請求書管理CRUD ＋ 見積→請求複製変換
+    // 見積書・請求書管理CRUD ＋ 見積→請求複製変換 ＋ PDF出力
+    Route::get('/documents/{document}/pdf', [DocumentPdfController::class, 'show'])
+        ->name('documents.pdf');
     Route::post('/documents/{document}/duplicate-to-invoice', [DocumentController::class, 'duplicateToInvoice'])
         ->name('documents.duplicate-to-invoice');
     Route::resource('documents', DocumentController::class);
