@@ -4,6 +4,9 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 顧客管理
             </h2>
+            <a href="{{ route('customers.import.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-md font-semibold text-xs hover:bg-emerald-700 transition">
+                    CSVインポート
+                </a>
             <div class="flex space-x-2">
                 <a href="{{ route('export.customers') }}" class="inline-flex items-center px-4 py-2 bg-gray-700 text-white rounded-md font-semibold text-xs hover:bg-gray-600 transition">
                     CSV出力
