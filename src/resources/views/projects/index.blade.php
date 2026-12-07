@@ -5,6 +5,9 @@
                 案件管理
             </h2>
             <div class="flex space-x-2">
+                <a href="{{ route('projects.import.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 text-white rounded-md font-semibold text-xs hover:bg-emerald-700 transition">
+                    CSVインポート
+                </a>
                 <a href="{{ route('export.projects') }}" class="inline-flex items-center px-4 py-2 bg-gray-700 text-white rounded-md font-semibold text-xs hover:bg-gray-600 transition">
                     CSV出力
                 </a>

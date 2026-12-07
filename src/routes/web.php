@@ -7,6 +7,7 @@ use App\Http\Controllers\CustomerCsvImportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DocumentPdfController;
+use App\Http\Controllers\ProjectCsvImportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TrashController;
@@ -32,6 +33,16 @@ Route::middleware('auth')->group(function () {
 
     // 顧客管理CRUD
     Route::resource('customers', CustomerController::class);
+
+    // 案件CSVインポート（事前チェック・サニタイズCSV出力・本登録）
+    Route::get('/projects/import', [ProjectCsvImportController::class, 'create'])->name('projects.import.create');
+    Route::post('/projects/import/check', [ProjectCsvImportController::class, 'check'])->name('projects.import.check');
+    Route::get('/projects/import/download-sanitized', [ProjectCsvImportController::class, 'downloadSanitized'])->name('projects.import.download-sanitized');
+    Route::post('/projects/import/store-checked', [ProjectCsvImportController::class, 'storeChecked'])->name('projects.import.store-checked');
+    Route::post('/projects/import', [ProjectCsvImportController::class, 'store'])->name('projects.import.store');
+    Route::get('/projects/import/template', [ProjectCsvImportController::class, 'template'])->name('projects.import.template');
+
+    // 案件管理CRUD
     Route::resource('projects', ProjectController::class);
 
     Route::get('/documents/{document}/pdf', [DocumentPdfController::class, 'show'])->name('documents.pdf');
