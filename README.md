@@ -1,28 +1,47 @@
-# Laravel Docker Starter Template
+# 顧客・案件・見積／請求書管理システム（Client & Project Manager）
 
-Docker Desktop (Windows) 上で、本番共用サーバー（PHP 8.4 + MySQL 8.0）と環境を合わせた Laravel 開発をすぐに開始するための汎用テンプレートです。
+中小企業や制作・開発チーム向けの、顧客管理・案件進捗管理・見積書／請求書作成（A4 PDF出力・CSV一括入出力対応）を一元化する業務Webアプリケーションです。
 
-## 構成スペック
-* **Webサーバー**: Nginx (Alpine) / ポート `8080`
-* **PHP**: PHP 8.4-FPM (GD, MySQL, ZIP, mbstring 等導入済み)
-* **データベース**: MySQL 8.0 (`utf8mb4` / `Asia/Tokyo`) / ポート `3306`
-* **フレームワーク**: Laravel 13 + Laravel Breeze (Blade + Tailwind CSS)
-* **初期設定**: タイムゾーン（`Asia/Tokyo`）・日本語化（`laravel-lang`）適用済み
+## 主な機能
+- **業務ダッシュボード**: 今月の請求合計、未入金（送付済）請求一覧、進行中案件数、登録顧客数を集計表示。
+- **顧客・案件・帳票CRUD**:
+  - 取引先（顧客）管理、案件進捗管理（商談中 / 進行中 / 完了 / 失注）、見積書・請求書の統合管理。
+  - **見積書 → 請求書ワンクリック複製変換**: 見積明細を引き継いで請求書下書きを作成し、追加オプションや金額変更後も相互リンク（`source_document_id`）で追跡可能。
+  - **インボイス制度対応**: 税率別（10% / 8% / 0%）の端数処理計算、適格請求書発行事業者登録番号（`T`＋13桁）の正規化・印字。
+- **A4日本語PDF帳票出力**: `barryvdh/laravel-dompdf` と日本語フォント同梱により、環境依存なく綺麗なA4見積書・請求書を出力。
+- **安全な2段階CSVインポート ＆ エクスポート**:
+  - Excel出力CSV（Shift-JIS / UTF-8）の文字コード自動判別に対応。
+  - DB更新前の**事前チェック（ドライラン）**でエラー行検出と自動正規化（郵便番号7桁化・電話番号半角統一など）の警告ログを表示し、エラー0件時はファイル再選択なしでそのまま本登録可能。
+- **データ保全とセキュリティ**:
+  - 主要4テーブル（担当者・顧客・案件・帳票）に論理削除（`SoftDeletes`）を採用し、ゴミ箱画面からのワンクリック復元に対応。
+  - 外部からの新規登録ルート（`/register`）を閉鎖し、管理者（`admin`）専用の社内担当者管理画面を実装。
 
-## クローン後の起動コマンド（PowerShell）
+## 技術スタック
+- **バックエンド**: PHP 8.4 / Laravel 13 / Laravel Breeze
+- **フロントエンド**: Blade / Tailwind CSS / Alpine.js
+- **データベース**: MySQL 8.0
+- **開発環境**: Docker（PHP-FPM / Nginx / MySQL）
+- **PDF生成**: `barryvdh/laravel-dompdf`
 
-テンプレートから新規リポジトリを作成して `git clone` した後、プロジェクトルートで以下を実行します。
+## ドキュメント一覧（`docs/`）
+- [データベース設計書（ER図・テーブル定義）](docs/DB_DESIGN.md)
+- [開発手順・構築記録＆デプロイ引き継ぎ書](docs/DEV_GUIDE.md)
+- [一般使用者向け 操作マニュアル](docs/USER_MANUAL.md)
 
-```powershell
-copy C:\dockerProject\laravel-template\src\.env src\.env
+## ローカル環境での起動手順（Docker）
+```bash
+git clone https://github.com/wizscience-hash/client-project-manager.git
+cd client-project-manager
+cp src/.env.example src/.env
+
 docker compose up -d
 docker compose exec app composer install
 docker compose exec app npm install
 docker compose exec app npm run build
-docker compose exec app php artisan migrate
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate --seed
 docker compose exec app chmod -R 777 storage bootstrap/cache
 ```
-
-起動後、ブラウザで `http://localhost:8080` にアクセスしてください。
-
-※詳細な構築・運用手順はリポジトリ内の `SETUP_GUIDE.md` を参照してください。
+- **初期ログインアカウント（Seeder投入後）**:
+  - 管理者: `admin@example.com` / パスワード: `password`
+  - 一般担当者: `member@example.com` / パスワード: `password`
