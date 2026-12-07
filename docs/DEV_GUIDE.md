@@ -46,6 +46,12 @@ docker compose exec app chmod -R 777 storage bootstrap/cache
    - ダッシュボードに今月の請求合計・未入金一覧・進行中案件数・登録顧客数を集計表示。
    - `routes/auth.php` の `register` ルートをコメントアウトし、外部からの勝手なアカウント登録を遮断（404化）。
    - 管理者（`admin`）専用の「社内担当者管理（`/users`）」画面を実装。
+8. **顧客データの安全2段階CSVインポート（`feature/csv-import`）**:
+   - Excel出力CSV（Shift-JIS / CP932）および UTF-8（BOMあり・なし）の文字コード自動判別に対応。
+   - **2段階インポートフロー**：
+     1. **事前チェック（ドライラン）**：DB更新なしで全行のサニタイズとバリデーションを実行し、エラー（行番号付き）と自動正規化の警告ログ（郵便番号7桁化・電話番号半角統一・メール小文字化・担当者未一致時の仮割り当て）を画面および `storage/logs/laravel.log` に出力。
+     2. **ダイレクト本登録 ＆ サニタイズCSVダウンロード**：エラー0件時はチェック済みデータと元ファイル名をセッションに一時保持し、ファイル再選択なしで「✓ この内容でそのまま本登録を実行」が可能。また整形後のCSVをダウンロードしてExcelで目視・再編集後のアップロード本登録（再チェック付き）にも対応。
+   - 1列目（ID）が空欄の行は新規登録、既存ID指定の行は上書き更新（`DB::transaction` による一括保護）。
 
 ---
 
@@ -61,7 +67,9 @@ docker compose exec app chmod -R 777 storage bootstrap/cache
 
 ## 4. Gitコミット履歴（`main` ブランチ同期済）
 ```text
-1eeed3b (HEAD -> main, origin/main) Fix duplicate middleware line in auth.php
+03d5a19 (HEAD -> main, origin/main) Implement safe 2-step customer CSV import with direct store from checked session
+82b9dc9 Add database design and development guide docs
+1eeed3b Fix duplicate middleware line in auth.php
 ab26d5a Implement business dashboard, admin user management, and disable public registration
 e9e1150 Implement A4 PDF export for estimates and invoices with Japanese font
 0afd68e Implement Trash restore and BOM UTF-8 CSV export
