@@ -2,6 +2,24 @@
 
 中小企業や制作・開発チーム向けの、顧客管理・案件進捗管理・見積書／請求書作成（A4 PDF出力・CSV一括入出力対応）を一元化する業務Webアプリケーションです。
 
+
+## クイックアクセス（デモ環境・各種ドキュメント）
+
+### 発注者・採用担当者様向け（動作確認デモ）
+
+実際の画面操作やPDF出力・CSVインポートをお試しいただけます（※サンプルデータ投入済）。
+• ポートフォリオ集トップ: https://systemhousewise.jp/
+• デモシステム URL: https://systemhousewise.jp/crm/
+• 管理者アカウント: admin@example.com / パスワード: password
+• 一般担当者アカウント: member@example.com / パスワード: password
+• 操作マニュアル: docs/USER_MANUAL.md をご参照ください。
+
+### エンジニア・技術者様向け（構築・品質保証）
+
+• インストール・本番デプロイ手順: docs/INSTALL_DEPLOY_GUIDE.md（Docker / 共用レンタルサーバー / AWS EC2 対応）
+• データベース設計書・ER図: docs/DB_DESIGN.md
+• 自動テスト（PHPUnit）: Featureテスト 37件（149アサーション） 実装済（php artisan test で全件パス確認済）
+
 ## 主な機能
 - **業務ダッシュボード**: 今月の請求合計、未入金（送付済）請求一覧、進行中案件数、登録顧客数を集計表示。
 - **顧客・案件・帳票CRUD**:
