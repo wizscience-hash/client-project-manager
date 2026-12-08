@@ -12,3 +12,5 @@ Thumbs.db
 # SQLiteファイル（誤って作られた場合用）
 *.sqlite
 *.sqlite3
+
+docs/DEV_GUIDE.md

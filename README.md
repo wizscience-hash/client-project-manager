@@ -43,7 +43,7 @@
 
 ## ドキュメント一覧（`docs/`）
 - [データベース設計書（ER図・テーブル定義）](docs/DB_DESIGN.md)
-- [開発手順・構築記録＆デプロイ引き継ぎ書](docs/DEV_GUIDE.md)
+- [インストール・構築＆本番デプロイガイド](docs/INSTALL_DEPLOY_GUIDE.md)
 - [一般使用者向け 操作マニュアル](docs/USER_MANUAL.md)
 
 ## ローカル環境での起動手順（Docker）
