@@ -13,12 +13,17 @@ client-project-manager/
 │       ├── Dockerfile
 │       └── php.ini
 ├── docs/
+│   ├── ProjectManagement/
+│   │   ├── AI_PROMPTS.md
+│   │   ├── TODO.md
+│   │   └── WORK_LOG.md
 │   ├── testdata/
 │   ├── customers_import_template.csv
 │   ├── DB_DESIGN.md
 │   ├── DEV_GUIDE.md
 │   ├── INSTALL_DEPLOY_GUIDE.md
 │   ├── projects_import_template.csv
+│   ├── tree.md
 │   └── USER_MANUAL.md
 ├── src/                         # Laravel アプリケーション
 │   ├── app/
