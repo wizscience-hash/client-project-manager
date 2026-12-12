@@ -27,6 +27,9 @@ client-project-manager/
 │   └── USER_MANUAL.md
 ├── src/                         # Laravel アプリケーション
 │   ├── app/
+│   │   ├── Console/
+│   │   │   └── Commands/
+│   │   │       └── ResetDemoEnvironment.php
 │   │   ├── Http/
 │   │   │   ├── Controllers/
 │   │   │   │   └── Auth/
@@ -62,6 +65,7 @@ client-project-manager/
 │   ├── routes/
 │   ├── tests/
 │   │   ├── Feature/
+│   │   │   └── DemoEnvironmentResetTest.php
 │   │   └── Unit/
 │   ├── artisan
 │   ├── composer.json

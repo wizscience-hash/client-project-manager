@@ -113,6 +113,22 @@ php artisan view:cache
 sudo chown -R www-data:www-data storage bootstrap/cache public/uploads
 ```
 
+## 公開デモ環境の定期リセット
+
+公開デモ環境をSeederの初期サンプルデータへ戻す場合は、アプリケーションのルートで次のコマンドを実行します。
+
+```bash
+php artisan demo:reset
+```
+
+本番環境では誤実行防止のため `--force` が必須です。cron などの無人実行では、公開デモ専用のデータベースを指定したうえで次のように実行します。
+
+```bash
+cd /path/to/client-project-manager/src && php artisan demo:reset --force
+```
+
+このコマンドは `migrate:fresh --seed` を実行してデータベース内の全テーブルを再作成し、`storage/app/public` と `public/uploads/company` のアップロードファイルを整理します。`.gitignore` と各領域の `seeded/` 配下に置いた初期ファイルは保持されます。業務データを含むデータベースでは実行しないでください。
+
 ## 本番公開後の最終チェックリスト
 
 - 常時SSL（HTTPS）化: http:// アクセスが https:// へ自動リダイレクトされること。
