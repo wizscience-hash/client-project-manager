@@ -14,6 +14,9 @@ use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * メール経由のパスワード再設定を処理するコントローラー。
+ */
 class NewPasswordController extends Controller
 {
     /**
@@ -25,17 +28,26 @@ class NewPasswordController extends Controller
     }
 
     /**
-     * Handle an incoming new password request.
+     * パスワード再設定を処理し、初期デモアカウントの変更を拒否する。
      *
-     * @throws ValidationException
+     * @param  Request  $request  パスワード再設定リクエスト
+     * @return RedirectResponse 再設定結果画面へのリダイレクト
+     *
+     * @throws ValidationException 入力値がパスワード再設定ルールに違反した場合
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'token' => ['required'],
             'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
+
+        if (User::isDemoAccountEmail($validated['email'])) {
+            return back()->withInput($request->only('email'))->withErrors([
+                'email' => User::DEMO_ACCOUNT_PROTECTION_MESSAGE,
+            ]);
+        }
 
         // Here we will attempt to reset the user's password. If it is successful we
         // will update the password on an actual user model and persist it to the
