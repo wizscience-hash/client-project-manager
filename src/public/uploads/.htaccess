@@ -1,0 +1,13 @@
+# アップロード先の保護（Apache、mod_rewrite）
+# 名前に「.」が1つだけの png、jpg、jpeg 以外は、すべて 403 にする。
+# 「logo.php.png」のような二重拡張子も拒否する。
+# 公開先の共用サーバーでは Require all denied が効かないため、mod_rewrite を使う。
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule !^([^/.]+/)*[^/.]+\.(png|jpe?g)$ - [F,NC,L]
+</IfModule>
+
+# 拡張子と中身が食い違うファイルを、ブラウザーに別の形式として解釈させない。
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>

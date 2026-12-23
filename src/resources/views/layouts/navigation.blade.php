@@ -25,9 +25,11 @@
                     <x-nav-link :href="route('documents.index')" :active="request()->routeIs('documents.*')">
                         見積・請求管理
                     </x-nav-link>
-                    <x-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
-                        自社情報設定
-                    </x-nav-link>
+                    @if (auth()->user()?->isAdmin())
+                        <x-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
+                            自社情報設定
+                        </x-nav-link>
+                    @endif
                     <x-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
                         ゴミ箱
                     </x-nav-link>
@@ -101,9 +103,11 @@
             <x-responsive-nav-link :href="route('documents.index')" :active="request()->routeIs('documents.*')">
                 見積・請求管理
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
-                自社情報設定
-            </x-responsive-nav-link>
+            @if (auth()->user()?->isAdmin())
+                <x-responsive-nav-link :href="route('company-profile.edit')" :active="request()->routeIs('company-profile.*')">
+                    自社情報設定
+                </x-responsive-nav-link>
+            @endif
             <x-responsive-nav-link :href="route('trash.index')" :active="request()->routeIs('trash.*')">
                 ゴミ箱
             </x-responsive-nav-link>

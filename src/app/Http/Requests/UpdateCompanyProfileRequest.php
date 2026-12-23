@@ -4,11 +4,19 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * 自社情報の更新リクエストを認可・検証するフォームリクエスト。
+ */
 class UpdateCompanyProfileRequest extends FormRequest
 {
+    /**
+     * 自社情報を更新できるのは管理者だけに制限する。
+     *
+     * @return bool 管理者の場合は true（それ以外は 403 になる）
+     */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()?->isAdmin() ?? false;
     }
 
     protected function prepareForValidation(): void
