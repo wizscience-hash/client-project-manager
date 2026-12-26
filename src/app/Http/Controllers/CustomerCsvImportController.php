@@ -282,7 +282,6 @@ class CustomerCsvImportController extends Controller
         }
 
         $usersByEmail = User::pluck('id', 'email')->toArray();
-        $emailRule = app()->environment('local') ? 'email:rfc' : 'email:rfc,dns';
         $errors = [];
         $warnings = [];
         $records = [];
@@ -370,7 +369,7 @@ class CustomerCsvImportController extends Controller
                 'address1'     => ['nullable', 'string', 'max:255'],
                 'address2'     => ['nullable', 'string', 'max:255'],
                 'phone'        => ['nullable', 'string', 'max:20', 'regex:/^[0-9\-]+$/'],
-                'email'        => ['nullable', 'string', 'max:255', $emailRule],
+                'email'        => ['nullable', 'string', 'max:255', 'email:rfc'],
                 'notes'        => ['nullable', 'string', 'max:2000'],
             ], [], [
                 'id'           => 'ID',

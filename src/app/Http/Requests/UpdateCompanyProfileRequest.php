@@ -56,17 +56,22 @@ class UpdateCompanyProfileRequest extends FormRequest
         ]);
     }
 
+    /**
+     * 検証ルールを返す。
+     *
+     * メールは書式だけを検証する。DNSまで調べると、環境や通信状態によって結果が変わるため。
+     *
+     * @return array<string, array<int, string>> 項目ごとの検証ルール
+     */
     public function rules(): array
     {
-        $emailRule = app()->environment('local') ? 'email:rfc' : 'email:rfc,dns';
-
         return [
             'company_name'   => ['required', 'string', 'max:255'],
             'postal_code'    => ['nullable', 'digits:7'],
             'address1'       => ['nullable', 'string', 'max:255'],
             'address2'       => ['nullable', 'string', 'max:255'],
             'phone'          => ['nullable', 'string', 'max:20', 'regex:/^[0-9\-]+$/'],
-            'email'          => ['nullable', 'string', 'max:255', $emailRule],
+            'email'          => ['nullable', 'string', 'max:255', 'email:rfc'],
             'invoice_number' => ['nullable', 'regex:/^T[0-9]{13}$/'],
             'bank_info'      => ['nullable', 'string', 'max:1000'],
             'logo'           => ['nullable', 'image', 'mimes:png,jpg,jpeg', 'max:2048'],

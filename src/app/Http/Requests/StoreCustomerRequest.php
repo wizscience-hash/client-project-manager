@@ -47,11 +47,15 @@ class StoreCustomerRequest extends FormRequest
         ]);
     }
 
+    /**
+     * 検証ルールを返す。
+     *
+     * メールは書式だけを検証する。DNSまで調べると、環境や通信状態によって結果が変わるため。
+     *
+     * @return array<string, array<int, string>> 項目ごとの検証ルール
+     */
     public function rules(): array
     {
-        // ローカル環境ではDNSチェックをスキップし、本番環境ではrfc,dns両方をチェック
-        $emailRule = app()->environment('local') ? 'email:rfc' : 'email:rfc,dns';
-
         return [
             'user_id'      => ['nullable', 'exists:users,id'],
             'company_name' => ['required', 'string', 'max:255'],
@@ -62,7 +66,7 @@ class StoreCustomerRequest extends FormRequest
             'address1'     => ['nullable', 'string', 'max:255'],
             'address2'     => ['nullable', 'string', 'max:255'],
             'phone'        => ['nullable', 'string', 'max:20', 'regex:/^[0-9\-]+$/'],
-            'email'        => ['nullable', 'string', 'max:255', $emailRule],
+            'email'        => ['nullable', 'string', 'max:255', 'email:rfc'],
             'notes'        => ['nullable', 'string', 'max:2000'],
         ];
     }

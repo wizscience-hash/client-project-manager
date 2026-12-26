@@ -10,8 +10,14 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * 公開デモと開発用の初期データを登録するSeeder。
+ */
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * 自社情報、担当者、顧客、案件、帳票の初期データを登録する。
+     */
     public function run(): void
     {
         // 1. 自社情報（1レコード）
@@ -21,7 +27,7 @@ class DatabaseSeeder extends Seeder
             'address1' => '福岡県久留米市中央町1-1',
             'address2' => '久留米ビジネスセンター 4F',
             'phone' => '0942-00-0000',
-            'email' => 'info@https://example.com',
+            'email' => 'info@example.com',
             'invoice_number' => 'T1234567890123',
             'bank_info' => "福岡銀行 久留米営業部\n普通 1234567\nカ）サンプルシステムズ",
         ]);
@@ -54,7 +60,7 @@ class DatabaseSeeder extends Seeder
             'address1' => '福岡県福岡市中央区天神1-1-1',
             'address2' => '天神ビル 8F',
             'phone' => '092-000-1111',
-            'email' => 'suzuki@https://example.com',
+            'email' => 'suzuki@example.com',
             'notes' => '月末締め・翌月末払い',
         ]);
 
@@ -68,7 +74,7 @@ class DatabaseSeeder extends Seeder
             'address1' => '福岡県久留米市東町2-3',
             'address2' => null,
             'phone' => '0942-11-2222',
-            'email' => 'takahashi@https://example.com',
+            'email' => 'takahashi@example.com',
             'notes' => '20日締め・翌月20日払い',
         ]);
 

@@ -65,7 +65,10 @@ client-project-manager/
 │   ├── routes/
 │   ├── tests/
 │   │   ├── Feature/
-│   │   │   └── DemoEnvironmentResetTest.php
+│   │   │   ├── CompanyProfileSecurityTest.php
+│   │   │   ├── DemoEnvironmentResetTest.php
+│   │   │   ├── EmailValidationTest.php
+│   │   │   └── PublicPathTest.php
 │   │   └── Unit/
 │   ├── artisan
 │   ├── composer.json
@@ -74,6 +77,7 @@ client-project-manager/
 │   └── vite.config.js
 ├── .gitignore
 ├── AGENTS.md
+├── CHANGELOG.md
 ├── docker-compose.yml
 └── README.md
 ```

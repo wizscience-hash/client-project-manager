@@ -1,6 +1,15 @@
 
 # インストール・構築 ＆ 本番デプロイガイド
 
+版数：v1.1 / 最終更新日：2026年12月26日
+
+## 改訂履歴
+
+| 版数 | 更新日 | 変更内容 |
+| :--- | :--- | :--- |
+| v1.1 | 2026-12-26 | 公開フォルダーを分ける構成の設定 `APP_PUBLIC_PATH` と、空の `public` フォルダーの作成手順を追加 |
+| v1.0 | 2026-12-23以前 | 初版。以前の変更はGitの履歴を参照 |
+
 本システム（顧客・案件・見積／請求書管理システム）を、ローカル開発環境・社内LAN・共用レンタルサーバー・クラウドVPSへ構築・展開するための技術者向け手順書です。
 
 ## 動作要件
@@ -83,7 +92,16 @@ require __DIR__.'/../../laravel_crm/vendor/autoload.php';
 $app = require_once __DIR__.'/../../laravel_crm/bootstrap/app.php';
 ```
 
-3. /laravel_crm/storage/ および /laravel_crm/bootstrap/cache/ に書き込み権限（775 または 777）を付与します。
+3. /laravel_crm/.env に、Web公開領域の絶対パスを追加します。設定しないと、ロゴ画像が公開されない場所に保存され、画面とPDFに表示されません。
+
+```dotenv
+APP_PUBLIC_PATH=/サーバー上の絶対パス/public_html/crm
+```
+
+指定したフォルダーがない場合、アプリはエラーで停止します。/laravel_crm/bootstrap/cache/config.php がある場合は、設定を読み直すために削除します。
+
+4. /laravel_crm/public/ がなければ、空のフォルダーを作成します。PDF出力ライブラリが起動時に参照するため、削除しないでください。
+5. /laravel_crm/storage/ および /laravel_crm/bootstrap/cache/ に書き込み権限（775 または 777）を付与します。
 
 ### パターンC：クラウドVPS / AWS EC2 での構築（Nginx + PHP-FPM）
 
@@ -127,7 +145,7 @@ php artisan demo:reset
 cd /path/to/client-project-manager/src && php artisan demo:reset --force
 ```
 
-このコマンドは `migrate:fresh --seed` を実行してデータベース内の全テーブルを再作成し、`storage/app/public` と `public/uploads/company` のアップロードファイルを整理します。`.gitignore` と各領域の `seeded/` 配下に置いた初期ファイルは保持されます。業務データを含むデータベースでは実行しないでください。
+このコマンドは `migrate:fresh --seed` を実行してデータベース内の全テーブルを再作成し、`storage/app/public` と、公開フォルダー（`APP_PUBLIC_PATH`、未設定なら `public`）の `uploads/company` にあるアップロードファイルを削除します。`.gitignore` と各領域の `seeded/` 配下に置いた初期ファイルは保持されます。業務データを含むデータベースでは実行しないでください。
 
 ## 本番公開後の最終チェックリスト
 

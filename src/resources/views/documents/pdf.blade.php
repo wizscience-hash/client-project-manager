@@ -152,9 +152,9 @@
                     @if ($document->user)
                         <div>担当：{{ $document->user->name }}</div>
                     @endif
-                    @if ($company->logo_path && file_exists(public_path($company->logo_path)))
+                    @if ($logoDataUri = $company->logo_data_uri)
                         <div>
-                            <img src="{{ public_path($company->logo_path) }}" alt="社判" class="logo-img">
+                            <img src="{{ $logoDataUri }}" alt="社判" class="logo-img">
                         </div>
                     @endif
                 @endif
