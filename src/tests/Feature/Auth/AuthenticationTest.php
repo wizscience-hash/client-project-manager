@@ -44,6 +44,11 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    /**
+     * ログアウトすると、ログイン画面へ直接移ることを確認する。
+     *
+     * 公開フォルダー直下（/）へ移すと、本番ではサーバーが www 付きのアドレスへ転送し直すため。
+     */
     public function test_users_can_logout(): void
     {
         $user = User::factory()->create();
@@ -51,6 +56,16 @@ class AuthenticationTest extends TestCase
         $response = $this->actingAs($user)->post('/logout');
 
         $this->assertGuest();
-        $response->assertRedirect('/');
+        $response->assertRedirect(route('login'));
+    }
+
+    /**
+     * ログイン後の画面の左上に、System House Wiseのロゴが出ることを確認する。
+     */
+    public function test_navigation_shows_company_logo(): void
+    {
+        $response = $this->actingAs(User::factory()->create())->get(route('dashboard'));
+
+        $response->assertOk()->assertSee(asset('images/system-house-wise-logo.png'), false);
     }
 }

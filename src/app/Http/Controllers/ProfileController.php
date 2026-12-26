@@ -60,7 +60,7 @@ class ProfileController extends Controller
      * アカウントを削除し、初期デモアカウントの削除を拒否する。
      *
      * @param  Request  $request  アカウント削除リクエスト
-     * @return RedirectResponse 削除後のトップ画面またはプロフィール画面へのリダイレクト
+     * @return RedirectResponse 削除後のログイン画面、またはプロフィール画面へのリダイレクト
      *
      * @throws ValidationException 現在のパスワードが正しくない場合
      */
@@ -85,6 +85,6 @@ class ProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return Redirect::to('/');
+        return Redirect::route('login');
     }
 }

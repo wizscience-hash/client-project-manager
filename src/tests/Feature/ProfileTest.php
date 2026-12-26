@@ -61,6 +61,9 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
+    /**
+     * アカウントを削除すると、ログアウトしてログイン画面へ移ることを確認する。
+     */
     public function test_user_can_delete_their_account(): void
     {
         $user = User::factory()->create();
@@ -73,7 +76,7 @@ class ProfileTest extends TestCase
 
         $response
             ->assertSessionHasNoErrors()
-            ->assertRedirect('/');
+            ->assertRedirect(route('login'));
 
         $this->assertGuest();
         $this->assertSoftDeleted('users', ['id' => $user->id]);

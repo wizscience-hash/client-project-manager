@@ -32,7 +32,13 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Destroy an authenticated session.
+     * ログアウトし、ログイン画面へ移す。
+     *
+     * 公開フォルダー直下（/）へ移すと、本番ではサーバーが www 付きのアドレスへ
+     * 転送し直すため、ログイン画面を直接指定する。
+     *
+     * @param  Request  $request  ログアウトのリクエスト
+     * @return RedirectResponse ログイン画面へのリダイレクト
      */
     public function destroy(Request $request): RedirectResponse
     {
@@ -42,6 +48,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route('login');
     }
 }

@@ -18,7 +18,7 @@
 
 • インストール・本番デプロイ手順: docs/INSTALL_DEPLOY_GUIDE.md（Docker / 共用レンタルサーバー / AWS EC2 対応）
 • データベース設計書・ER図: docs/DB_DESIGN.md
-• 自動テスト（PHPUnit）: Unit・Featureテスト 81件（367アサーション） 実装済（php artisan test で全件パス確認済）
+• 自動テスト（PHPUnit）: Unit・Featureテスト 82件（369アサーション） 実装済（php artisan test で全件パス確認済）
 
 ## 主な機能
 - **業務ダッシュボード**: 今月の請求合計、未入金（送付済）請求一覧、進行中案件数、登録顧客数を集計表示。
