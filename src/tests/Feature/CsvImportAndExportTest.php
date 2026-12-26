@@ -18,7 +18,7 @@ class CsvImportAndExportTest extends TestCase
     {
         parent::setUp();
         $this->user = User::factory()->create([
-            'email' => 'admin@example.com',
+            'email' => 'demo-admin@systemhousewise.jp',
             'role'  => 'admin',
         ]);
     }
@@ -28,7 +28,7 @@ class CsvImportAndExportTest extends TestCase
         // 全角郵便番号・全角ハイフン電話番号・敬称空欄を含むCSVを作成
         $csvContent = implode("\n", [
             'ID,会社名,先方部署,先方担当者,敬称,郵便番号,住所1,住所2,電話番号,メールアドレス,自社主担当者メール,社内共有メモ',
-            ',株式会社CSVテスト,営業部,佐藤 花子,,８３０－０００１,福岡県久留米市1-1,,０９４２－１１－２２２２,SATO@GMAIL.COM,admin@example.com,備考テスト',
+            ',株式会社CSVテスト,営業部,佐藤 花子,,８３０－０００１,福岡県久留米市1-1,,０９４２－１１－２２２２,SATO@GMAIL.COM,demo-admin@systemhousewise.jp,備考テスト',
         ]);
 
         $file = UploadedFile::fake()->createWithContent('customers.csv', $csvContent);

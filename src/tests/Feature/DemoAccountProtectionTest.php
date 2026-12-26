@@ -24,8 +24,10 @@ class DemoAccountProtectionTest extends TestCase
     public static function demoAccountEmails(): array
     {
         return [
-            'admin' => ['admin@example.com'],
-            'member' => ['member@example.com'],
+            'admin' => ['demo-admin@systemhousewise.jp'],
+            'member' => ['demo-member@systemhousewise.jp'],
+            '旧admin' => ['admin@example.com'],
+            '旧member' => ['member@example.com'],
         ];
     }
 
@@ -173,7 +175,7 @@ class DemoAccountProtectionTest extends TestCase
      */
     public function test_demo_account_profile_displays_protection_notice(): void
     {
-        $user = User::factory()->create(['email' => 'admin@example.com']);
+        $user = User::factory()->create(['email' => 'demo-admin@systemhousewise.jp']);
 
         $this->actingAs($user)
             ->get('/profile')
@@ -191,16 +193,16 @@ class DemoAccountProtectionTest extends TestCase
             'role' => 'admin',
         ]);
         User::factory()->create([
-            'email' => 'admin@example.com',
+            'email' => 'demo-admin@systemhousewise.jp',
             'role' => 'admin',
         ]);
-        User::factory()->create(['email' => 'member@example.com']);
+        User::factory()->create(['email' => 'demo-member@systemhousewise.jp']);
 
         $this->actingAs($admin)
             ->get(route('users.index'))
             ->assertOk()
-            ->assertSee('admin@example.com')
-            ->assertSee('member@example.com')
+            ->assertSee('demo-admin@systemhousewise.jp')
+            ->assertSee('demo-member@systemhousewise.jp')
             ->assertSee('認証情報の変更および削除ができません。');
     }
 }

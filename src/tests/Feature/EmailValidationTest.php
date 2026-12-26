@@ -7,6 +7,8 @@ use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -88,6 +90,9 @@ class EmailValidationTest extends TestCase
      */
     public function test_seeded_records_can_be_saved_again(): void
     {
+        $temporaryPublicPath = sys_get_temp_dir().DIRECTORY_SEPARATOR.'email-validation-'.Str::uuid();
+        $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($temporaryPublicPath));
+        $this->app->usePublicPath($temporaryPublicPath);
         $this->seed();
 
         $profile = CompanyProfile::firstOrFail();

@@ -211,7 +211,7 @@ class ProjectCsvImportController extends Controller
 
             fputcsv($handle, [
                 '', '株式会社クリーン商事', 'ECサイト構築プロジェクト', '商談中',
-                '2027-01-10', '2027-03-31', '1500000', 'admin@example.com', '決済機能および在庫管理連携を含む'
+                '2027-01-10', '2027-03-31', '1500000', 'demo-admin@systemhousewise.jp', '決済機能および在庫管理連携を含む'
             ]);
 
             fclose($handle);

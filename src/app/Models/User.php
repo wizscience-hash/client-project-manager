@@ -18,9 +18,13 @@ class User extends Authenticatable
     /**
      * 保護対象となる初期デモアカウントのメールアドレス一覧。
      *
+     * 2026-12-26以前の初期データを使う環境でも保護が外れないよう、旧アドレスも含める。
+     *
      * @var array<int, string>
      */
     public const DEMO_ACCOUNT_EMAILS = [
+        'demo-admin@systemhousewise.jp',
+        'demo-member@systemhousewise.jp',
         'admin@example.com',
         'member@example.com',
     ];

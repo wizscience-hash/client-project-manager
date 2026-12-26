@@ -9,7 +9,7 @@
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             <div role="note" class="bg-amber-50 border-l-4 border-amber-500 p-4 text-sm text-amber-800 rounded shadow-sm">
-                デモ環境の初期アカウント（admin@example.com、member@example.com）は、認証情報の変更および削除ができません。
+                デモ環境の初期アカウント（demo-admin@systemhousewise.jp、demo-member@systemhousewise.jp）は、認証情報の変更および削除ができません。
             </div>
 
             @if (session('status'))

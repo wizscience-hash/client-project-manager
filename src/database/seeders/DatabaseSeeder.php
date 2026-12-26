@@ -8,7 +8,9 @@ use App\Models\Document;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 /**
  * 公開デモと開発用の初期データを登録するSeeder。
@@ -17,6 +19,8 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * 自社情報、担当者、顧客、案件、帳票の初期データを登録する。
+     *
+     * @throws RuntimeException 会社ロゴを公開フォルダーへコピーできなかった場合
      */
     public function run(): void
     {
@@ -30,12 +34,13 @@ class DatabaseSeeder extends Seeder
             'email' => 'info@example.com',
             'invoice_number' => 'T1234567890123',
             'bank_info' => "福岡銀行 久留米営業部\n普通 1234567\nカ）サンプルシステムズ",
+            'logo_path' => $this->publishCompanyLogo(),
         ]);
 
         // 2. 社内担当者（管理者1名・一般1名）
         $admin = User::create([
             'name' => '山田 太郎',
-            'email' => 'admin@example.com',
+            'email' => 'demo-admin@systemhousewise.jp',
             'department' => '営業開発部',
             'role' => 'admin',
             'password' => Hash::make('password'),
@@ -43,7 +48,7 @@ class DatabaseSeeder extends Seeder
 
         $member = User::create([
             'name' => '佐藤 花子',
-            'email' => 'member@example.com',
+            'email' => 'demo-member@systemhousewise.jp',
             'department' => '制作部',
             'role' => 'member',
             'password' => Hash::make('password'),
@@ -147,5 +152,28 @@ class DatabaseSeeder extends Seeder
             ['sort_order' => 2, 'item_name' => 'フロントエンド・CMS開発実装', 'quantity' => 1, 'unit' => '式', 'unit_price' => 700000, 'tax_rate' => 10, 'amount' => 700000],
             ['sort_order' => 3, 'item_name' => '【追加オプション】アクセス解析初期設定', 'quantity' => 1, 'unit' => '式', 'unit_price' => 150000, 'tax_rate' => 10, 'amount' => 150000],
         ]);
+    }
+
+    /**
+     * 架空の会社のロゴを、公開フォルダーへコピーする。
+     *
+     * 利用者がロゴを差し替えると公開側のファイルは消えるため、登録のたびに原本からコピーする。
+     * seeded/ 配下は demo:reset の削除対象にならない。
+     *
+     * @return string 公開フォルダーからの相対パス
+     *
+     * @throws RuntimeException コピーできなかった場合
+     */
+    private function publishCompanyLogo(): string
+    {
+        $logoPath = 'uploads/company/seeded/sample-systems-logo.png';
+
+        File::ensureDirectoryExists(dirname(public_path($logoPath)));
+
+        if (! File::copy(database_path('seeders/images/sample-systems-logo.png'), public_path($logoPath))) {
+            throw new RuntimeException("会社ロゴをコピーできませんでした: {$logoPath}");
+        }
+
+        return $logoPath;
     }
 }

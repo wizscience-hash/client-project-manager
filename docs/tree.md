@@ -45,9 +45,11 @@ client-project-manager/
 │   │   ├── factories/
 │   │   ├── migrations/
 │   │   └── seeders/
+│   │       └── images/
 │   ├── lang/
 │   │   └── ja/
 │   ├── public/
+│   │   └── images/
 │   ├── resources/
 │   │   ├── css/
 │   │   ├── js/

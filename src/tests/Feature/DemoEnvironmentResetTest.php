@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\CompanyProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -68,7 +70,7 @@ class DemoEnvironmentResetTest extends TestCase
             ->expectsOutputToContain('公開デモ環境のリセットが完了しました。')
             ->assertExitCode(SymfonyCommand::SUCCESS);
 
-        $this->assertDatabaseHas('users', ['email' => 'admin@example.com']);
+        $this->assertDatabaseHas('users', ['email' => 'demo-admin@systemhousewise.jp']);
         $this->assertDatabaseMissing('users', ['email' => 'temporary@example.com']);
         $this->assertFalse($publicDisk->exists('uploads/temporary.png'));
         $this->assertTrue($publicDisk->exists('.gitignore'));
@@ -76,6 +78,32 @@ class DemoEnvironmentResetTest extends TestCase
         $this->assertFileDoesNotExist($companyUploadDirectory.'/temporary-logo.png');
         $this->assertFileExists($companyUploadDirectory.'/.gitignore');
         $this->assertFileExists($companyUploadDirectory.'/seeded/default-logo.png');
+    }
+
+    /**
+     * 利用者がロゴを差し替えても、リセットで初期のロゴに戻ることを確認する。
+     */
+    public function test_demo_environment_reset_restores_replaced_logo(): void
+    {
+        $this->seed();
+        $seededLogoPath = CompanyProfile::firstOrFail()->logo_path;
+        $this->assertFileExists(public_path($seededLogoPath));
+
+        $this->actingAs(User::where('email', 'demo-admin@systemhousewise.jp')->firstOrFail())
+            ->put(route('company-profile.update'), [
+                'company_name' => '差し替え確認',
+                'logo' => UploadedFile::fake()->image('logo.png', 10, 10),
+            ])
+            ->assertSessionHasNoErrors();
+        $replacedLogoPath = CompanyProfile::firstOrFail()->logo_path;
+        $this->assertFileDoesNotExist(public_path($seededLogoPath));
+
+        $this->artisan('demo:reset')->assertExitCode(SymfonyCommand::SUCCESS);
+
+        $profile = CompanyProfile::firstOrFail();
+        $this->assertSame($seededLogoPath, $profile->logo_path);
+        $this->assertNotNull($profile->logo_data_uri);
+        $this->assertFileDoesNotExist(public_path($replacedLogoPath));
     }
 
     /**
@@ -109,7 +137,7 @@ class DemoEnvironmentResetTest extends TestCase
             ->assertExitCode(SymfonyCommand::SUCCESS);
         $this->app['env'] = 'testing';
 
-        $this->assertDatabaseHas('users', ['email' => 'admin@example.com']);
+        $this->assertDatabaseHas('users', ['email' => 'demo-admin@systemhousewise.jp']);
         $this->assertDatabaseMissing('users', ['email' => 'temporary@example.com']);
     }
 }

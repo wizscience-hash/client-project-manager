@@ -7,7 +7,7 @@
 
 | 版数 | 更新日 | 変更内容 |
 | :--- | :--- | :--- |
-| v1.1 | 2026-12-26 | 公開フォルダーを分ける構成の設定 `APP_PUBLIC_PATH` と、空の `public` フォルダーの作成手順を追加 |
+| v1.1 | 2026-12-26 | 公開フォルダーを分ける構成の設定 `APP_PUBLIC_PATH` と、空の `public` フォルダーの作成手順を追加。初期アカウントの変更と、公開フォルダーに置く画像を追記 |
 | v1.0 | 2026-12-23以前 | 初版。以前の変更はGitの履歴を参照 |
 
 本システム（顧客・案件・見積／請求書管理システム）を、ローカル開発環境・社内LAN・共用レンタルサーバー・クラウドVPSへ構築・展開するための技術者向け手順書です。
@@ -51,8 +51,8 @@ docker compose exec app chmod -R 775 storage bootstrap/cache
 #### 4. 動作確認・自動テスト実行
 
 ブラウザで http://localhost:8080 へアクセスし、以下の初期アカウントでログインします。
-- 管理者（admin）: admin@example.com / パスワード: password
-- 一般担当者（member）: member@example.com / パスワード: password
+- 管理者（admin）: demo-admin@systemhousewise.jp / パスワード: password
+- 一般担当者（member）: demo-member@systemhousewise.jp / パスワード: password
 品質検証用の自動テスト（PHPUnit Featureテスト 37件）は以下のコマンドで実行できます。
 
 ```bash
@@ -97,6 +97,8 @@ $app = require_once __DIR__.'/../../laravel_crm/bootstrap/app.php';
 ```dotenv
 APP_PUBLIC_PATH=/サーバー上の絶対パス/public_html/crm
 ```
+
+ログイン画面のロゴ（`src/public/images/`）も、/public_html/crm/images/ に置きます。
 
 指定したフォルダーがない場合、アプリはエラーで停止します。/laravel_crm/bootstrap/cache/config.php がある場合は、設定を読み直すために削除します。
 
@@ -145,12 +147,12 @@ php artisan demo:reset
 cd /path/to/client-project-manager/src && php artisan demo:reset --force
 ```
 
-このコマンドは `migrate:fresh --seed` を実行してデータベース内の全テーブルを再作成し、`storage/app/public` と、公開フォルダー（`APP_PUBLIC_PATH`、未設定なら `public`）の `uploads/company` にあるアップロードファイルを削除します。`.gitignore` と各領域の `seeded/` 配下に置いた初期ファイルは保持されます。業務データを含むデータベースでは実行しないでください。
+このコマンドは `migrate:fresh --seed` を実行してデータベース内の全テーブルを再作成し、`storage/app/public` と、公開フォルダー（`APP_PUBLIC_PATH`、未設定なら `public`）の `uploads/company` にあるアップロードファイルを削除します。`.gitignore` と各領域の `seeded/` 配下に置いた初期ファイルは保持されます。会社ロゴは、`database/seeders/images/` の原本から `uploads/company/seeded/` へ毎回コピーされます。業務データを含むデータベースでは実行しないでください。
 
 ## 本番公開後の最終チェックリスト
 
 - 常時SSL（HTTPS）化: http:// アクセスが https:// へ自動リダイレクトされること。
 - デバッグモード無効化: .env が APP_DEBUG=false になっていること。
-- 初期パスワード変更: admin@example.com 等の初期パスワードを強固なものへ変更済みであること。
+- 初期パスワード変更: demo-admin@systemhousewise.jp 等の初期パスワードを強固なものへ変更済みであること。
 - セキュリティ確認: /register へアクセスして 404 Not Found になること（外部からの勝手なアカウント作成防止）。
 - 帳票・ファイル機能確認: A4日本語PDFのプレビュー・ダウンロード、CSVインポート（ドライラン〜本登録）、自社ロゴ画像のアップロードが正常に動作すること。

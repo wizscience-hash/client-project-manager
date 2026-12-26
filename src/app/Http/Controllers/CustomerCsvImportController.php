@@ -237,7 +237,7 @@ class CustomerCsvImportController extends Controller
             fputcsv($handle, [
                 '', '株式会社サンプル取引先', '営業部', '田中 健一', '様',
                 '830-0001', '福岡県久留米市中央町1-1', 'サンプルビル 3F', '0942-00-1234',
-                'tanaka@example.com', 'admin@example.com', '月末締め翌月末払い'
+                'tanaka@example.com', 'demo-admin@systemhousewise.jp', '月末締め翌月末払い'
             ]);
 
             fclose($handle);
