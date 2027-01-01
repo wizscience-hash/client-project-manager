@@ -1,11 +1,12 @@
 # データベース設計書（顧客・案件・見積／請求書管理システム）
 
-版数：v1.1 / 最終更新日：2026年12月26日
+版数：v1.2 / 最終更新日：2027年1月1日
 
 ## 改訂履歴
 
 | 版数 | 更新日 | 変更内容 |
 | :--- | :--- | :--- |
+| v1.2 | 2027-01-01 | 列の説明8か所を、DBの列コメントの言葉に統一 |
 | v1.1 | 2026-12-26 | メールの検証を書式だけに統一。ロゴの保存先の説明を、公開フォルダー基準に変更 |
 | v1.0 | 2026-12-23以前 | 初版。以前の変更はGitの履歴を参照 |
 
@@ -141,8 +142,8 @@ erDiagram
 | `address2` | `VARCHAR(255)` | 可 | `NULL` | 所在地2（建物名・階数・部屋番号） |
 | `phone` | `VARCHAR(20)` | 可 | `NULL` | 代表電話番号（半角数字＋ハイフン格納） |
 | `email` | `VARCHAR(255)` | 可 | `NULL` | 代表メールアドレス |
-| `invoice_number` | `VARCHAR(14)` | 可 | `NULL` | 適格請求書発行事業者登録番号（`T`＋13桁） |
-| `bank_info` | `TEXT` | 可 | `NULL` | 請求書印字用の振込先口座情報 |
+| `invoice_number` | `VARCHAR(14)` | 可 | `NULL` | インボイス登録番号（`T`＋13桁） |
+| `bank_info` | `TEXT` | 可 | `NULL` | 振込先口座情報（請求書印字用） |
 | `logo_path` | `VARCHAR(255)` | 可 | `NULL` | 社判・ロゴ画像パス（公開フォルダーからの相対パス。例: `uploads/company/logo_….png`） |
 | `created_at` / `updated_at` | `TIMESTAMP` | 可 | `NULL` | 作成日時・更新日時 |
 
@@ -192,7 +193,7 @@ erDiagram
 | `start_date` | `DATE` | 可 | `NULL` | 開始予定日 |
 | `due_date` | `DATE` | 可 | `NULL` | 納期・完了予定日 |
 | `budget` | `INTEGER` | 可 | `NULL` | 予定予算（円） |
-| `description` | `TEXT` | 可 | `NULL` | 案件概要・要件メモ |
+| `description` | `TEXT` | 可 | `NULL` | 案件概要（要件メモを含む） |
 | `created_at` / `updated_at` | `TIMESTAMP` | 可 | `NULL` | 作成日時・更新日時 |
 | `deleted_at` | `TIMESTAMP` | 可 | `NULL` | 論理削除日時 |
 
@@ -209,11 +210,11 @@ erDiagram
 | `document_number` | `VARCHAR(50)` | 不可 | - | 帳票番号（UNIQUE） |
 | `title` | `VARCHAR(255)` | 不可 | - | 件名 |
 | `issue_date` | `DATE` | 不可 | - | 発行日 |
-| `due_date` | `DATE` | 可 | `NULL` | 有効期限・お支払期限 |
+| `due_date` | `DATE` | 可 | `NULL` | 有効期限・支払期限 |
 | `status` | `VARCHAR(20)` | 不可 | `'draft'` | 状態（`draft` / `sent` / `accepted` / `paid` / `canceled`） |
-| `subtotal` | `INTEGER` | 不可 | `0` | 税抜小計金額 |
-| `tax_amount` | `INTEGER` | 不可 | `0` | 消費税合計金額 |
-| `total_amount` | `INTEGER` | 不可 | `0` | 税込合計金額 |
+| `subtotal` | `INTEGER` | 不可 | `0` | 税抜小計 |
+| `tax_amount` | `INTEGER` | 不可 | `0` | 消費税額 |
+| `total_amount` | `INTEGER` | 不可 | `0` | 税込合計 |
 | `notes` | `TEXT` | 可 | `NULL` | 備考欄（PDF枠内に印字） |
 | `created_at` / `updated_at` | `TIMESTAMP` | 可 | `NULL` | 作成日時・更新日時 |
 | `deleted_at` | `TIMESTAMP` | 可 | `NULL` | 論理削除日時 |
@@ -225,7 +226,7 @@ erDiagram
 | `id` | `BIGINT` (PK) | 不可 | AUTO | 主キー |
 | `document_id` | `BIGINT` (FK) | 不可 | - | 帳票ID（`documents.id` / `cascadeOnDelete`） |
 | `sort_order` | `INTEGER` | 不可 | `1` | 表示順 |
-| `item_name` | `VARCHAR(255)` | 不可 | - | 品目・作業内容 |
+| `item_name` | `VARCHAR(255)` | 不可 | - | 品目名（作業内容を含む） |
 | `quantity` | `DECIMAL(10, 2)` | 不可 | `1.00` | 数量（小数対応） |
 | `unit` | `VARCHAR(20)` | 可 | `NULL` | 単位 |
 | `unit_price` | `INTEGER` | 不可 | `0` | 単価（円） |
